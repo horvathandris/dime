@@ -117,7 +117,7 @@ pub const htg = Currency("HTG", "332", "Haitian Gourde", "G", 2)
 
 pub const huf = Currency("HUF", "348", "Hungarian Forint", "Ft", 2)
 
-pub const idr = Currency("IDR", "360", "Indian Rupiah", "Rp", 2)
+pub const idr = Currency("IDR", "360", "Indonesian Rupiah", "Rp", 2)
 
 pub const ils = Currency("ILS", "376", "Israeli New Sheqel", "₪", 2)
 
@@ -137,7 +137,7 @@ pub const jpy = Currency("JPY", "392", "Japanese Yen", "¥", 0)
 
 pub const kes = Currency("KES", "404", "Kenyan Shilling", "Sh", 2)
 
-pub const kgs = Currency("KGS", "417", "Kyrgyzstani Som", "лв", 2)
+pub const kgs = Currency("KGS", "417", "Kyrgyzstani Som", "⃀", 2)
 
 pub const khr = Currency("KHR", "116", "Cambodian Riel", "៛", 2)
 
@@ -289,7 +289,7 @@ pub const uyu = Currency("UYU", "858", "Uruguayan Peso", "$U", 2)
 
 pub const uyw = Currency("UYW", "927", "Unidad Previsional", "UP", 4)
 
-pub const uzs = Currency("UZS", "860", "Uzbekistani So'm", "лв", 2)
+pub const uzs = Currency("UZS", "860", "Uzbekistani So'm", "so'm", 2)
 
 pub const ved = Currency("VED", "926", "Venezuelan Bolívar", "Bs.", 2)
 
