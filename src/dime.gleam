@@ -19,13 +19,8 @@ pub const awg = Currency("AWG", "533", "Aruban Florin", "ƒ", 2)
 
 pub const azn = Currency("AZN", "944", "Azerbaijani Manat", "₼", 2)
 
-pub const bam = Currency(
-  "BAM",
-  "977",
-  "Bosnia and Herzegovina Convertible Mark",
-  "KM",
-  2,
-)
+pub const bam =
+  Currency("BAM", "977", "Bosnia and Herzegovina Convertible Mark", "KM", 2)
 
 pub const bbd = Currency("BBD", "052", "Barbadian Dollar", "$", 2)
 
@@ -111,7 +106,7 @@ pub const gyd = Currency("GYD", "328", "Guyana Dollar", "$", 2)
 
 pub const hkd = Currency("HKD", "344", "Hong Kong Dollar", "$", 2)
 
-pub const hnl = Currency("HNL", "340", "Hondurasi Lempira", "L", 2)
+pub const hnl = Currency("HNL", "340", "Honduran Lempira", "L", 2)
 
 pub const htg = Currency("HTG", "332", "Haitian Gourde", "G", 2)
 
@@ -287,8 +282,6 @@ pub const usd = Currency("USD", "840", "United States Dollar", "$", 2)
 
 pub const uyu = Currency("UYU", "858", "Uruguayan Peso", "$U", 2)
 
-pub const uyw = Currency("UYW", "927", "Unidad Previsional", "UP", 4)
-
 pub const uzs = Currency("UZS", "860", "Uzbekistani So'm", "so'm", 2)
 
 pub const ved = Currency("VED", "926", "Venezuelan Bolívar", "Bs.", 2)
@@ -302,8 +295,6 @@ pub const vuv = Currency("VUV", "548", "Vanuatu Vatu", "VT", 0)
 pub const wst = Currency("WST", "882", "Samoan Tālā", "T", 2)
 
 pub const xaf = Currency("XAF", "950", "Central African CFA Franc", "F.CFA", 0)
-
-pub const xad = Currency("XAD", "396", "Arab Accounting Dinar", "AAD", 2)
 
 pub const xcd = Currency("XCD", "951", "East Caribbean Dollar", "$", 2)
 
@@ -464,7 +455,6 @@ const all_currencies = [
   ugx,
   usd,
   uyu,
-  uyw,
   uzs,
   ved,
   ves,
@@ -472,7 +462,6 @@ const all_currencies = [
   vuv,
   wst,
   xaf,
-  xad,
   xcd,
   xcg,
   xof,
@@ -483,6 +472,12 @@ const all_currencies = [
   zwg,
 ]
 
+/// A currency.
+///
+/// The alphabetic code, numeric code and minor units follow ISO 4217.
+/// The display name and symbol are curated presentation values and are not
+/// official ISO 4217 fields.
+///
 pub opaque type Currency {
   Currency(
     // alpha code
@@ -520,7 +515,9 @@ pub fn numeric_code(currency: Currency) -> String {
   numeric_code
 }
 
-/// Get the display name of the currency in English.
+/// Get a human-friendly English display name for the currency.
+///
+/// This is a curated UX label, not the official ISO 4217 name.
 ///
 pub fn display_name(currency: Currency) -> String {
   let Currency(_, _, display_name, ..) = currency
@@ -529,6 +526,8 @@ pub fn display_name(currency: Currency) -> String {
 
 /// Get the graphical symbol used as a shorthand
 /// representation of the specific currency unit.
+///
+/// This is curated for presentation and is not an ISO 4217 field.
 ///
 pub fn symbol(currency: Currency) -> String {
   let Currency(_, _, _, symbol, ..) = currency
@@ -705,7 +704,6 @@ fn parse_alpha_code(
     "UGX" -> Ok(ugx)
     "USD" -> Ok(usd)
     "UYU" -> Ok(uyu)
-    "UYW" -> Ok(uyw)
     "UZS" -> Ok(uzs)
     "VUV" -> Ok(vuv)
     "VED" -> Ok(ved)
@@ -713,7 +711,6 @@ fn parse_alpha_code(
     "VND" -> Ok(vnd)
     "WST" -> Ok(wst)
     "XAF" -> Ok(xaf)
-    "XAD" -> Ok(xad)
     "XCD" -> Ok(xcd)
     "XCG" -> Ok(xcg)
     "XOF" -> Ok(xof)
@@ -880,7 +877,6 @@ fn parse_numeric_code(
     "800" -> Ok(ugx)
     "840" -> Ok(usd)
     "858" -> Ok(uyu)
-    "927" -> Ok(uyw)
     "860" -> Ok(uzs)
     "548" -> Ok(vuv)
     "926" -> Ok(ved)
@@ -888,7 +884,6 @@ fn parse_numeric_code(
     "704" -> Ok(vnd)
     "882" -> Ok(wst)
     "950" -> Ok(xaf)
-    "396" -> Ok(xad)
     "951" -> Ok(xcd)
     "532" -> Ok(xcg)
     "952" -> Ok(xof)
